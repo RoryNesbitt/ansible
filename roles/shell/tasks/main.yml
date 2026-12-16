@@ -1,5 +1,4 @@
 ---
-
 - name: Install shells
   become: true
   package:
@@ -13,6 +12,7 @@
     - dash
 
 - name: Set default shell to dash
+  when: inventory_hostname != 'freeipa' # FreeIPA's PKI scripts use bashisms under #!/usr/bin/sh
   become: true
   file:
     path: /bin/sh
